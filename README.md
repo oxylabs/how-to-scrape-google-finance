@@ -19,6 +19,25 @@ Follow this Python tutorial to learn how to scrape public data from Google Finan
   * [2) Get the stock price change in %](#2-get-the-stock-price-change-in-percentages)
   * [3) Retrieve the stock title](#3-retrieve-the-stock-title)
 - [Complete code sample](#complete-code-sample)
+- [What is Google Finance scraping?](#what-is-google-finance-scraping)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is Google Finance scraping?
+
+Scraping Google Finance means pulling quoted figures off its ticker pages — the stock title, the
+current price and the percentage change — into a format you can store and compare, rather than
+reading them one page at a time.
+
+It is a good first scraping project because the data is well structured and the page is simple, and
+a poor one to do naively, because the markup changes and repeated automated requests get challenged.
+The tutorial below builds the parser step by step, then shows the same job running through an API
+that handles access.
+
+> **About this section:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. It is kept for customers who already use Web Scraper API. If you are new to Oxylabs, use [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-google-finance&groupid=877) and the [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-google-finance&groupid=877) instead.
 
 ## Step 1: Install prerequisite libraries
 
@@ -300,4 +319,58 @@ if __name__ == "__main__":
 
 Looking to scrape data from other Google sources? [Google Search Results](https://github.com/oxylabs/scrape-google-python), [Google Sheets for Basic Web Scraping](https://github.com/oxylabs/web-scraping-google-sheets), [How to Scrape Google Shopping Results](https://github.com/oxylabs/scrape-google-shopping), [Google Play Scraper](https://github.com/oxylabs/google-play-scraper), [How To Scrape Google Jobs](https://github.com/oxylabs/how-to-scrape-google-jobs), [Google News Scrpaer](https://github.com/oxylabs/google-news-scraper), [How to Scrape Google Scholar](https://github.com/oxylabs/how-to-scrape-google-scholar), [How to Scrape Google Flights with Python](https://github.com/oxylabs/how-to-scrape-google-flights), [Scrape Google Trends](https://github.com/oxylabs/how-to-scrape-google-trends)
 
+## Practical use cases
 
+| Use case | What you collect |
+| --- | --- |
+| Portfolio tracking | Price and daily change for a list of tickers |
+| Threshold alerts | The same tickers on a schedule, compared against a target |
+| Sector comparison | Several tickers at once, lined up by percentage change |
+| Backfilling a dataset | Daily snapshots, stored for later analysis |
+| Dashboards and reports | Structured rows that feed a sheet or a BI tool |
+| Model inputs | Clean numeric fields, with no HTML parsing downstream |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-google-finance&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+## FAQ
+
+### Is scraping Google Finance legal?
+
+Publicly available market data is generally collectable, but the target's terms still apply. Nothing
+here involves personal data. For a commercially important project, take legal advice on your case.
+
+### Which fields does this tutorial extract?
+
+Stock title, price and the percentage change — built up one parser at a time, then combined in the
+complete code sample.
+
+### Why did my selectors stop working?
+
+Google Finance changes its markup periodically. Print the HTML you actually received before
+rewriting selectors: a challenge page and a layout change look the same to a parser.
+
+### Can I track many tickers at once?
+
+Yes. The parsing logic is per page, so a loop over ticker URLs gives you a row per symbol.
+
+### Do I need an API to do this?
+
+Not for a handful of pages. It starts to matter when the job runs unattended or at volume, where
+access and retries are the part that breaks.
+
+## Learn more
+
+- [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-google-finance&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-google-finance&groupid=877)
+- [Integrations and code examples](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-google-finance&groupid=877)
+- [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-google-finance&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-google-finance&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
